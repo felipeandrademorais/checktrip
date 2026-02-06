@@ -40,7 +40,13 @@ export default function LoginScreen() {
       await signIn(trimmedEmail, password);
       router.replace('/(tabs)');
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t('auth.loginFailed');
+      let message = t('auth.loginFailed');
+      if (err instanceof Error) {
+        message =
+          err.message === 'Invalid login credentials'
+            ? t('auth.invalidCredentials')
+            : err.message;
+      }
       setError(message);
     } finally {
       setSubmitting(false);

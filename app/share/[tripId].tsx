@@ -10,15 +10,21 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { RectButton } from 'react-native-gesture-handler';
+import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Spacing } from '@/constants/theme';
 import { useFlatColors } from '@/hooks/use-flat-styles';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { useTripParticipants } from '@/hooks/use-trip-participants';
 import { useTripRole } from '@/hooks/use-trip-role';
 import { useTranslation } from '@/lib/i18n/locale-context';
 import { supabase } from '@/lib/supabase';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+
+const SWIPE_ACTION_WIDTH = 72;
 
 export default function ShareTripScreen() {
   const { tripId } = useLocalSearchParams<{ tripId: string }>();
@@ -145,28 +151,42 @@ export default function ShareTripScreen() {
           refreshControl={
             <RefreshControl refreshing={loading && participants.length > 0} onRefresh={refetch} />
           }
-          renderItem={({ item }) => (
-            <View style={[styles.participantRow, { borderBottomColor: colors.border }]}>
-              <ThemedText style={styles.participantEmail}>
-                {item.email ?? item.user_id}
-              </ThemedText>
-              <ThemedText style={styles.participantRole}>
-                {item.role === 'OWNER'
-                  ? t('shareTrip.roleOwner')
-                  : t('shareTrip.roleMember')}
-              </ThemedText>
-              {isOwner && item.role === 'MEMBER' && (
-                <Pressable
-                  onPress={() => handleRemove(item.user_id, item.email ?? item.user_id)}
-                  style={styles.removeButton}
+          renderItem={({ item }) => {
+            const rowContent = (
+              <View style={[styles.participantRow, { borderBottomColor: colors.border }]}>
+                <ThemedText
+                  style={styles.participantEmail}
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
                 >
-                  <ThemedText style={styles.removeButtonText}>
-                    {t('shareTrip.remove')}
-                  </ThemedText>
-                </Pressable>
-              )}
-            </View>
-          )}
+                  {item.email ?? item.user_id}
+                </ThemedText>
+                <ThemedText style={styles.participantRole}>
+                  {item.role === 'OWNER'
+                    ? t('shareTrip.roleOwner')
+                    : t('shareTrip.roleMember')}
+                </ThemedText>
+              </View>
+            );
+            if (isOwner && item.role === 'MEMBER') {
+              return (
+                <Swipeable
+                  friction={2}
+                  renderRightActions={(_progress, _translation) => (
+                    <RectButton
+                      style={[styles.swipeAction, { backgroundColor: colors.danger }]}
+                      onPress={() => handleRemove(item.user_id, item.email ?? item.user_id)}
+                    >
+                      <FontAwesome6 name="trash" size={22} color={colors.onPrimary} />
+                    </RectButton>
+                  )}
+                >
+                  {rowContent}
+                </Swipeable>
+              );
+            }
+            return rowContent;
+          }}
         />
       )}
     </ThemedView>
@@ -195,13 +215,18 @@ const styles = StyleSheet.create({
   centered: { padding: 24 },
   participantRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 12,
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.md,
+    paddingRight: Spacing.md,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    gap: 12,
+    backgroundColor: '#FFF7F2',
   },
-  participantEmail: { flex: 1 },
-  participantRole: { fontSize: 13, opacity: 0.8 },
-  removeButton: { padding: 8 },
-  removeButtonText: { fontWeight: '600', opacity: 0.8 },
+  participantEmail: { flex: 1, minWidth: 0 },
+  participantRole: { fontSize: 13, opacity: 0.8, flexShrink: 0 },
+  swipeAction: {
+    width: SWIPE_ACTION_WIDTH,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: StyleSheet.hairlineWidth,
+  },
 });

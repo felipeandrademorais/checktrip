@@ -1,6 +1,7 @@
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { Tabs } from 'expo-router';
 
+import { Spacing } from '@/constants/theme';
 import { useFlatColors } from '@/hooks/use-flat-styles';
 import { useTranslation } from '@/lib/i18n/locale-context';
 
@@ -17,6 +18,7 @@ export default function TabLayout() {
           backgroundColor: colors.background,
           borderTopWidth: 1,
           borderTopColor: colors.borderLight,
+          paddingTop: Spacing.md,
         },
         headerStyle: {
           backgroundColor: colors.background,

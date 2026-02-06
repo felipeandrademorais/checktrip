@@ -1,7 +1,7 @@
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 import { NeuButton } from '@/components/ui/neu-button';
 import { NeuCard } from '@/components/ui/neu-card';
@@ -149,11 +149,11 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: Spacing.xl,
-    gap: Spacing.xl,
+    gap: Spacing.md,
   },
   headerSection: {
     alignItems: 'center',
-    paddingVertical: Spacing['2xl'],
+    paddingVertical: Spacing['xs'],
   },
   avatar: {
     width: 80,
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.sm,
   },
   avatarText: {
     fontSize: Typography.sizes['2xl'],
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.xs,
   },
   section: {
-    gap: Spacing.md,
+    gap: Spacing.xs,
   },
   templatesRow: {
     marginBottom: 0,
