@@ -9,7 +9,6 @@ import {
   View,
 } from 'react-native';
 
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { NeuButton } from '@/components/ui/neu-button';
 import { NeuCard } from '@/components/ui/neu-card';
 import { NeuInput } from '@/components/ui/neu-input';
@@ -17,6 +16,7 @@ import { BorderRadius, Spacing, Typography } from '@/constants/theme';
 import { useAuth } from '@/hooks/use-auth';
 import { useFlatColors } from '@/hooks/use-flat-styles';
 import { useTranslation } from '@/lib/i18n/locale-context';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 export default function RegisterScreen() {
   const [email, setEmail] = useState('');
@@ -138,13 +138,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    flexGrow: 1,
     justifyContent: 'center',
     padding: Spacing.xl,
   },
   logoContainer: {
     alignItems: 'center',
-    marginBottom: Spacing['3xl'],
+    marginBottom: Spacing['xl'],
   },
   logoCircle: {
     width: 80,
@@ -152,7 +151,7 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.full,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.sm,
   },
   appName: {
     fontSize: Typography.sizes['4xl'],

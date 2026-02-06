@@ -142,7 +142,7 @@ export default function RootLayout() {
               }}
             />
             <Stack.Screen
-              name="templates"
+              name="templates/index"
               options={{
                 headerShown: true,
                 title: 'My templates',

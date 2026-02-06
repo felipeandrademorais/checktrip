@@ -4,14 +4,14 @@
   "version": "1.0.0",
   "scripts": {
     "start": "expo start",
-    "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
     "supabase:link": "supabase link --project-ref ftlulfpacatwzldycojd",
     "supabase:push": "supabase db push",
-    "supabase:migration": "supabase migration new"
+    "supabase:migration": "supabase migration new",
+    "export-app-icon": "node scripts/export-app-icon.js"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -44,6 +44,7 @@
     "react-native-worklets": "0.5.1"
   },
   "devDependencies": {
+    "@fortawesome/fontawesome-free": "^7.1.0",
     "@types/react": "~19.1.0",
     "dotenv": "^17.2.3",
     "eslint": "^9.25.0",
@@ -51,6 +52,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
     "prettier": "^3.8.1",
+    "sharp": "^0.34.5",
     "typescript": "~5.9.2"
   },
   "private": true

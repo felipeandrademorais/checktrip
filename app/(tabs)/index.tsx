@@ -1,5 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -59,7 +59,7 @@ export default function TripsScreen() {
   const toggleSortOrder = useCallback(() => {
     setSortOrder((prev) => {
       const next = prev === 'desc' ? 'asc' : 'desc';
-      AsyncStorage.setItem(SORT_ORDER_STORAGE_KEY, next).then(() => {}, () => {});
+      AsyncStorage.setItem(SORT_ORDER_STORAGE_KEY, next).then(() => { }, () => { });
       return next;
     });
   }, []);
@@ -124,11 +124,8 @@ export default function TripsScreen() {
       {/* Header - title + sort button */}
       <View style={styles.header}>
         <View style={styles.headerTitleBlock}>
-          <Text style={[styles.greeting, { color: colors.textSecondary }]}>
-            {t('trips.greeting')}
-          </Text>
           <View style={styles.titleRow}>
-            <Text style={[styles.title, { color: colors.text }]}>
+            <Text style={[styles.title, { color: colors.textSecondary }]}>
               {t('trips.myTrips')}
             </Text>
             <Pressable

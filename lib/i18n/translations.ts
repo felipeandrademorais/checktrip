@@ -130,7 +130,7 @@ export const translations = {
       forgotPassword: 'Esqueceu a senha?',
       noAccount: 'Não tem conta?',
       hasAccount: 'Já tem conta?',
-      welcomeBack: 'Bem-vindo de volta',
+      welcomeBack: 'Bem-vindo',
       createAccount: 'Criar conta',
       pleaseEnterEmailPassword: 'Informe e-mail e senha.',
       loginFailed: 'Falha ao entrar.',
