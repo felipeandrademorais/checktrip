@@ -19,8 +19,8 @@ import { NeuInput } from '@/components/ui/neu-input';
 import { BorderRadius, Spacing, Typography } from '@/constants/theme';
 import { useAuth } from '@/hooks/use-auth';
 import { useFlatColors } from '@/hooks/use-flat-styles';
-import { useTemplates } from '@/hooks/use-templates';
 import type { TemplateWithCategories } from '@/hooks/use-templates';
+import { useTemplates } from '@/hooks/use-templates';
 import { useTranslation } from '@/lib/i18n/locale-context';
 import { supabase } from '@/lib/supabase';
 
@@ -259,7 +259,7 @@ export default function NewTripScreen() {
                     ))}
                   </>
                 )}
-                {myTemplates.length > 0 && (
+                {/* {myTemplates.length > 0 && (
                   <>
                     <Text style={[localStyles.sectionLabel, { color: colors.textSecondary }]}>
                       {t('newTrip.myTemplates')}
@@ -275,7 +275,7 @@ export default function NewTripScreen() {
                       />
                     ))}
                   </>
-                )}
+                )} */}
                 {sharedTemplates.length > 0 && (
                   <>
                     <Text style={[localStyles.sectionLabel, { color: colors.textSecondary }]}>

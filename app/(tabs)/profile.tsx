@@ -86,7 +86,7 @@ export default function ProfileScreen() {
       </NeuCard>
 
       {/* My Templates */}
-      <Pressable
+      {/* <Pressable
         onPress={() => router.push('/templates')}
         style={[styles.section, styles.templatesRow]}
       >
@@ -98,7 +98,7 @@ export default function ProfileScreen() {
             <FontAwesome6 name="chevron-right" size={18} color={colors.textMuted} />
           </View>
         </NeuCard>
-      </Pressable>
+      </Pressable> */}
 
       {/* Account Section */}
       <NeuCard style={styles.section}>

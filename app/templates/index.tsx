@@ -1,3 +1,4 @@
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
 import { useCallback, useLayoutEffect, useState } from 'react';
 import {
@@ -11,7 +12,6 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 import { NeuButton } from '@/components/ui/neu-button';
 import { NeuCard } from '@/components/ui/neu-card';

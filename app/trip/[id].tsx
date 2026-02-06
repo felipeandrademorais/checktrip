@@ -13,7 +13,6 @@ import {
   View,
 } from 'react-native';
 
-import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { ChecklistItemRow } from '@/components/checklist-item-row';
 import { NeuButton } from '@/components/ui/neu-button';
 import { NeuCard } from '@/components/ui/neu-card';
@@ -25,6 +24,7 @@ import { useTrip } from '@/hooks/use-trip';
 import { useTripRole } from '@/hooks/use-trip-role';
 import { useTranslation } from '@/lib/i18n/locale-context';
 import { supabase } from '@/lib/supabase';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 
 export default function TripDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -57,19 +57,19 @@ export default function TripDetailScreen() {
     navigation.setOptions({
       title: trip?.name ?? t('tripDetail.title'),
       headerBackTitle: t('tabs.trips'),
-      headerRight:
-        role === 'OWNER'
-          ? () => (
-              <Pressable
-                onPress={() => setShowSaveAsTemplate(true)}
-                style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
-              >
-                <Text style={{ color: colors.primary, fontSize: 16 }}>
-                  {t('tripDetail.saveAsTemplate')}
-                </Text>
-              </Pressable>
-            )
-          : undefined,
+      // headerRight:
+      //   role === 'OWNER'
+      //     ? () => (
+      //       <Pressable
+      //         onPress={() => setShowSaveAsTemplate(true)}
+      //         style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
+      //       >
+      //         <Text style={{ color: colors.primary, fontSize: 16 }}>
+      //           {t('tripDetail.saveAsTemplate')}
+      //         </Text>
+      //       </Pressable>
+      //     )
+      //     : undefined,
     });
   }, [navigation, trip?.name, t, role, colors.primary]);
 
@@ -151,7 +151,7 @@ export default function TripDetailScreen() {
             </Text>
             <TextInput
               style={[
-                localStyles.addInput,
+                localStyles.addInputFullWidth,
                 {
                   color: colors.text,
                   backgroundColor: colors.background,
@@ -472,7 +472,6 @@ const localStyles = StyleSheet.create({
     flex: 1,
     borderWidth: 2,
     borderRadius: BorderRadius.md,
-    padding: Spacing.md,
     fontSize: Typography.sizes.md,
   },
   cancelButton: {
